@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculators — Ledgerleaf | Fictional demo template</title>
+  <meta name="description" content="Three interactive demo calculators from the fictional Ledgerleaf studio: SIP projection, lumpsum growth and retirement corpus planning.">
+  <meta name="theme-color" content="#0c1d18">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Ledgerleaf home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#c9f27a"/>
+          <path d="M9 29.5C9 19 16.2 11.8 30 10.4 28.8 23.6 21.6 30.4 11 30.4Z" fill="#0c1d18"/>
+          <path d="M11 29.5C15 24.2 19.8 19.6 26.2 15.4" fill="none" stroke="#c9f27a" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Ledgerleaf<span>.</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="services.html">Services</a></li>
+          <li><a class="nav-link" href="calculators.html" aria-current="page">Calculators</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-lime btn-sm nav-cta" href="contact.html">Book a call
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Calculators</span>
+        </nav>
+        <p class="pill"><span class="pill-dot"></span> Three planners · instant answers</p>
+        <h1>Play with the numbers. <em>See the shape of it.</em></h1>
+        <p class="lead">Drag a slider and watch the outcome move. These planners are deliberately simple — they are here to build intuition, not to replace a proper plan.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Interactive calculators">
+      <div class="container" data-tabs>
+        <div class="calc-tabs" role="tablist" aria-label="Choose a calculator">
+          <button class="calc-tab" type="button" role="tab" id="tab-sip" aria-controls="panel-sip" aria-selected="true">SIP planner</button>
+          <button class="calc-tab" type="button" role="tab" id="tab-lumpsum" aria-controls="panel-lumpsum" aria-selected="false" tabindex="-1">Lumpsum</button>
+          <button class="calc-tab" type="button" role="tab" id="tab-retire" aria-controls="panel-retire" aria-selected="false" tabindex="-1">Retirement</button>
+        </div>
+
+        <!-- SIP -->
+        <div class="tab-panel" role="tabpanel" id="panel-sip" aria-labelledby="tab-sip" tabindex="0">
+          <div class="calc-layout">
+            <div class="calc-copy">
+              <p class="eyebrow">SIP planner</p>
+              <h2>Small amounts, <em>steady rhythm.</em></h2>
+              <p class="lead">A monthly SIP invests the same amount on the same date, whatever the market is doing. Over long periods, the compounding does the heavy lifting.</p>
+              <ul class="tick-list">
+                <li>Contribution assumed at the start of each month</li>
+                <li>Returns compounded monthly at the rate you choose</li>
+                <li>Step up your SIP each year to beat inflation</li>
+              </ul>
+              <p class="fine-print">*Illustration only. Market returns are not guaranteed and can be negative in the short term.</p>
+            </div>
+
+            <div class="calc-card on-cream" data-calculator="sip">
+              <div class="field">
+                <div class="field-top">
+                  <label for="sip-amount">Monthly investment</label>
+                  <output for="sip-amount" data-out="amount-raw">₹15,000</output>
+                </div>
+                <input id="sip-amount" type="range" min="500" max="100000" step="500" value="15000" data-input="amount" data-format="currency">
+                <span class="field-hint">₹500 to ₹1,00,000 per month</span>
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="sip-years">Time horizon</label>
+                  <output for="sip-years" data-out="years-raw">15 years</output>
+                </div>
+                <input id="sip-years" type="range" min="1" max="40" step="1" value="15" data-input="years" data-format="years">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="sip-rate">Expected return (p.a.)</label>
+                  <output for="sip-rate" data-out="rate-raw">12%</output>
+                </div>
+                <input id="sip-rate" type="range" min="4" max="18" step="0.5" value="12" data-input="rate" data-format="percent">
+              </div>
+              <div class="calc-divider"></div>
+              <div class="result-main" aria-live="polite">
+                <span>Estimated corpus</span>
+                <strong data-out="total">₹0</strong>
+              </div>
+              <div class="result-bar" aria-hidden="true">
+                <span class="seg-invested" data-bar="invested"></span>
+                <span class="seg-gains" data-bar="gains"></span>
+              </div>
+              <div class="result-legend">
+                <div><i class="dot-invested" aria-hidden="true"></i>You invest <strong data-out="invested">₹0</strong></div>
+                <div><i class="dot-gains" aria-hidden="true"></i>Estimated gains* <strong data-out="gains">₹0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lumpsum -->
+        <div class="tab-panel" role="tabpanel" id="panel-lumpsum" aria-labelledby="tab-lumpsum" tabindex="0" hidden>
+          <div class="calc-layout">
+            <div class="calc-copy">
+              <p class="eyebrow">Lumpsum planner</p>
+              <h2>One amount, <em>left to grow.</em></h2>
+              <p class="lead">A bonus, an inheritance or proceeds from a sale — a lumpsum grows at a compounded rate over time. The longer you leave it, the more dramatic the curve.</p>
+              <ul class="tick-list">
+                <li>Compounded once a year at the rate you choose</li>
+                <li>Staggered entry can reduce timing risk in real life</li>
+                <li>Compare with the SIP planner to see the difference</li>
+              </ul>
+              <p class="fine-print">*Illustration only. Actual returns depend on the product you choose and how markets behave.</p>
+            </div>
+
+            <div class="calc-card on-cream" data-calculator="lumpsum">
+              <div class="field">
+                <div class="field-top">
+                  <label for="ls-amount">One-time investment</label>
+                  <output for="ls-amount" data-out="amount-raw">₹5,00,000</output>
+                </div>
+                <input id="ls-amount" type="range" min="10000" max="10000000" step="10000" value="500000" data-input="amount" data-format="currency">
+                <span class="field-hint">₹10,000 to ₹1,00,00,000</span>
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ls-years">Years invested</label>
+                  <output for="ls-years" data-out="years-raw">10 years</output>
+                </div>
+                <input id="ls-years" type="range" min="1" max="40" step="1" value="10" data-input="years" data-format="years">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ls-rate">Expected return (p.a.)</label>
+                  <output for="ls-rate" data-out="rate-raw">11%</output>
+                </div>
+                <input id="ls-rate" type="range" min="4" max="18" step="0.5" value="11" data-input="rate" data-format="percent">
+              </div>
+              <div class="calc-divider"></div>
+              <div class="result-main" aria-live="polite">
+                <span>Estimated value</span>
+                <strong data-out="total">₹0</strong>
+              </div>
+              <div class="result-bar" aria-hidden="true">
+                <span class="seg-invested" data-bar="invested"></span>
+                <span class="seg-gains" data-bar="gains"></span>
+              </div>
+              <div class="result-legend">
+                <div><i class="dot-invested" aria-hidden="true"></i>You invest <strong data-out="invested">₹0</strong></div>
+                <div><i class="dot-gains" aria-hidden="true"></i>Estimated gains* <strong data-out="gains">₹0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Retirement -->
+        <div class="tab-panel" role="tabpanel" id="panel-retire" aria-labelledby="tab-retire" tabindex="0" hidden>
+          <div class="calc-layout">
+            <div class="calc-copy">
+              <p class="eyebrow">Retirement planner</p>
+              <h2>Turn “someday” into <em>a date.</em></h2>
+              <p class="lead">We inflate today’s monthly expenses to your retirement year, multiply the annual figure by 25 (the classic 4% rule of thumb), then work out the monthly SIP that could build it.</p>
+              <ul class="tick-list">
+                <li>Assumes expenses rise every year with inflation</li>
+                <li>Corpus target = 25 × first-year annual expense</li>
+                <li>Works best when your retirement age is above your current age</li>
+              </ul>
+              <p class="fine-print">*A planning heuristic, not a promise. Real retirement plans need to account for taxes, healthcare and how your spending changes.</p>
+            </div>
+
+            <div class="calc-card on-cream" data-calculator="retire">
+              <div class="field">
+                <div class="field-top">
+                  <label for="ret-age">Your age today</label>
+                  <output for="ret-age" data-out="age-raw">30 years</output>
+                </div>
+                <input id="ret-age" type="range" min="18" max="65" step="1" value="30" data-input="age" data-format="years">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ret-retire">Retirement age</label>
+                  <output for="ret-retire" data-out="retireAge-raw">60 years</output>
+                </div>
+                <input id="ret-retire" type="range" min="40" max="80" step="1" value="60" data-input="retireAge" data-format="years">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ret-expense">Monthly expenses today</label>
+                  <output for="ret-expense" data-out="expense-raw">₹60,000</output>
+                </div>
+                <input id="ret-expense" type="range" min="10000" max="500000" step="1000" value="60000" data-input="expense" data-format="currency">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ret-inflation">Expected inflation (p.a.)</label>
+                  <output for="ret-inflation" data-out="inflation-raw">6%</output>
+                </div>
+                <input id="ret-inflation" type="range" min="3" max="10" step="0.5" value="6" data-input="inflation" data-format="percent">
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="ret-rate">Expected return before retirement (p.a.)</label>
+                  <output for="ret-rate" data-out="rate-raw">11%</output>
+                </div>
+                <input id="ret-rate" type="range" min="6" max="16" step="0.5" value="11" data-input="rate" data-format="percent">
+              </div>
+              <div class="calc-divider"></div>
+              <div class="result-main" aria-live="polite">
+                <span>Corpus needed at retirement*</span>
+                <strong data-out="total">₹0</strong>
+              </div>
+              <div class="result-grid">
+                <div class="result-main sm">
+                  <span>Years to grow</span>
+                  <strong data-out="years">0 yrs</strong>
+                </div>
+                <div class="result-main sm">
+                  <span>Monthly expense then</span>
+                  <strong data-out="monthly">₹0</strong>
+                </div>
+                <div class="result-main sm">
+                  <span>Monthly SIP needed</span>
+                  <strong data-out="sip">₹0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-box" data-reveal>
+          <strong>How the maths works.</strong>
+          SIP future value uses <code>P × [((1 + i)^n − 1) ÷ i] × (1 + i)</code>, where <code>i</code> is the monthly rate and <code>n</code> the number of months.
+          Lumpsum uses <code>A × (1 + r)^t</code>.
+          Retirement inflates today’s expenses by <code>(1 + inflation)^years</code>, multiplies the annual figure by 25 for the corpus, then solves the SIP formula for <code>P</code>.
+          All calculations happen in your browser — nothing is sent anywhere.
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel on-dark" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-light">Numbers are a start</p>
+            <h2 id="cta-title">A calculator gives you a range. <em>A plan gives you a path.</em></h2>
+            <p>Bring your favourite scenario to a fictional discovery call and we will talk through what it would take to make it real.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-lime" href="contact.html">Book a discovery call
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="services.html">Browse services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Ledgerleaf home">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <rect width="40" height="40" rx="11" fill="#c9f27a"/>
+              <path d="M9 29.5C9 19 16.2 11.8 30 10.4 28.8 23.6 21.6 30.4 11 30.4Z" fill="#0c1d18"/>
+              <path d="M11 29.5C15 24.2 19.8 19.6 26.2 15.4" fill="none" stroke="#c9f27a" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-name">Ledgerleaf<span>.</span></span>
+          </a>
+          <p>A fictional wealth studio on a mission to make planning feel calm. Built as an open demo template for GitHub Pages.</p>
+          <form class="newsletter" data-newsletter novalidate>
+            <label class="sr-only" for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn btn-lime" type="submit">Subscribe</button>
+          </form>
+          <p class="newsletter-msg" data-newsletter-msg role="status" aria-live="polite"></p>
+        </div>
+        <nav class="footer-col" aria-label="Explore">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="calculators.html">Calculators</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Popular services">
+          <h3>Popular services</h3>
+          <ul class="footer-links">
+            <li><a href="services.html#goals">Goal-first planning</a></li>
+            <li><a href="services.html#sip">SIP &amp; mutual funds</a></li>
+            <li><a href="services.html#tax">Tax optimisation</a></li>
+            <li><a href="services.html#retire">Retirement design</a></li>
+            <li><a href="services.html#protect">Protection review</a></li>
+          </ul>
+        </nav>
+        <div class="footer-col">
+          <h3>Say hello</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@ledgerleaf.example">hello@ledgerleaf.example</a></li>
+            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+            <li>Demo Studio, 4th Floor<br>Sample Plaza, Example City – 000000</li>
+            <li>Mon–Fri · 10:00–18:00 (demo hours)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-note"><strong>Demo notice:</strong> Ledgerleaf is a fictional brand created for this template. All names, personas, partner names, numbers, registration-style details and contact information are invented and illustrative. Nothing here is financial, tax or legal advice, and no real firm, product or person is represented.</p>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> Ledgerleaf Studio (demo). Built by Sharat S Unnithan.</p>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/calculators.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
