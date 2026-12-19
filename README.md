@@ -18,6 +18,11 @@ A calm, fictional wealth-studio website template — an original, fully responsi
   <img src="https://img.shields.io/badge/FICTIONAL-DEMO%20TEMPLATE-0c1d18?style=for-the-badge" alt="Fictional demo template">
 </p>
 
+<p align="center">
+  <a href="https://sharat-s-unnithan.github.io/ledgerleaf/"><img src="https://img.shields.io/badge/%E2%96%B6%20LIVE%20DEMO-sharat--s--unnithan.github.io%2Fledgerleaf-c9f27a?style=for-the-badge&labelColor=0c1d18" alt="Live demo"></a>
+  <a href="https://github.com/SHARAT-S-UNNITHAN/ledgerleaf"><img src="https://img.shields.io/badge/GITHUB-SHARAT--S--UNNITHAN%2Fledgerleaf-0c1d18?style=for-the-badge&logo=github&logoColor=white" alt="GitHub repository"></a>
+</p>
+
 > [!NOTE]
 > **Ledgerleaf is a made-up brand.** Every client persona, partner company, statistic, registration-style number, email address and phone number on the website is invented for demonstration. Nothing on the site is financial, tax or legal advice. The site was designed and built by **[Sharat S Unnithan](#contact)** — see the [demo notice](#demo-notice-and-disclaimer) for the full list of fictional details.
 
@@ -325,6 +330,9 @@ Then open **http://localhost:5500**. The site also works when opened directly fr
 
 The repository is already set up for GitHub Pages: static files at the root, relative links and a `.nojekyll` file.
 
+> [!NOTE]
+> **Current status:** Pages is enabled for `SHARAT-S-UNNITHAN/ledgerleaf` from `main` / root, and the site is live at **https://sharat-s-unnithan.github.io/ledgerleaf/**. The steps below show how the setup was done — and how to reproduce it on any other repository or account.
+
 1. **Push the folder** to your repository (already done for `SHARAT-S-UNNITHAN/ledgerleaf` on `main`):
 
    ```bash
@@ -338,7 +346,7 @@ The repository is already set up for GitHub Pages: static files at the root, rel
 
 2. On GitHub, open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select branch **`main`** and folder **`/ (root)`**, then **Save**.
-4. Within a minute or two the site is live at **https://sharat-s-unnithan.github.io/ledgerleaf/** — `404.html` is picked up automatically.
+4. Within a minute or two the site is live at **https://sharat-s-unnithan.github.io/ledgerleaf/** — `404.html` is picked up automatically. Every future `git push` to `main` redeploys the site.
 
 > [!TIP]
 > Using a project page (like `/ledgerleaf/`) needs no configuration because every link and asset path is relative. If you later move the site to a custom domain, just add it under **Settings → Pages → Custom domain**.
